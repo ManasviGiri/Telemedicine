@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediConnect - Find Doctors</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        
+        .search-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .search-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .form-group {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 25px;
+            background: #3498db;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-top: 28px;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-search {
+            background: #2ecc71;
+        }
+        
+        .btn-search:hover {
+            background: #27ae60;
+        }
+        
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .doctor-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .doctor-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .doctor-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .doctor-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .doctor-card:hover .doctor-image img {
+            transform: scale(1.05);
+        }
+        
+        .doctor-info {
+            padding: 20px;
+        }
+        
+        .doctor-info h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .doctor-specialty {
+            color: #e74c3c;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .doctor-details {
+            color: #7f8c8d;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .doctor-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .btn-sm {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #3498db;
+            color: #3498db;
+        }
+        
+        .btn-outline:hover {
+            background: #3498db;
+            color: white;
+        }
+        
+        .consultation-page, .appointment-page {
+            display: none;
+        }
+        
+        .consultation-header, .appointment-header {
+            background: linear-gradient(90deg, #3498db, #2c3e50);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .consultation-content, .appointment-content {
+            display: flex;
+            flex-wrap: wrap;
+            background: white;
+        }
+        
+        .doctor-profile {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+            background: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .doctor-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #3498db;
+            margin-bottom: 20px;
+        }
+        
+        .doctor-profile-details {
+            text-align: center;
+        }
+        
+        .doctor-profile-details h2 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .doctor-profile-details p {
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+        
+        .contact-options, .appointment-form {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .option-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #3498db;
+            transition: transform 0.3s ease;
+        }
+        
+        .option-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .option-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .option-header i {
+            font-size: 24px;
+            color: #3498db;
+            margin-right: 10px;
+        }
+        
+        .option-header h3 {
+            color: #2c3e50;
+        }
+        
+        .option-content {
+            margin-top: 10px;
+        }
+        
+        .btn-video {
+            background: #e74c3c;
+        }
+        
+        .btn-video:hover {
+            background: #c0392b;
+        }
+        
+        .btn-attachment {
+            background: #2ecc71;
+        }
+        
+        .btn-attachment:hover {
+            background: #27ae60;
+        }
+        
+        .phone-number {
+            display: block;
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 20px 0;
+            text-decoration: none;
+        }
+        
+        .phone-number:hover {
+            color: #3498db;
+        }
+        
+        .call-note {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-top: 10px;
+        }
+        
+        .attachment-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .attachment-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 10px;
+            background: #f1f8ff;
+            border: 1px dashed #3498db;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .attachment-btn:hover {
+            background: #e1f0ff;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: #95a5a6;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .back-btn:hover {
+            background: #7f8c8d;
+            transform: translateY(-2px);
+        }
+        
+        /* Appointment Form Styles */
+        .appointment-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .appointment-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .appointment-form .form-control {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .appointment-form .form-control:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .appointment-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .btn-confirm {
+            background: #2ecc71;
+        }
+        
+        .btn-confirm:hover {
+            background: #27ae60;
+        }
+        
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .search-form {
+                flex-direction: column;
+            }
+            
+            .btn {
+                margin-top: 0;
+                width: 100%;
+            }
+            
+            .consultation-content, .appointment-content {
+                flex-direction: column;
+            }
+            
+            .doctor-profile, .contact-options, .appointment-form {
+                width: 100%;
+            }
+            
+            .doctor-actions, .appointment-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .doctor-actions .btn, .appointment-actions .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>MediConnect</h1>
+            <p>Find and connect with the best doctors</p>
+        </div>
+        
+        <a href="#" class="back-btn" id="backButton" style="display: none;">
+            <i class="fas fa-arrow-left"></i> Back to Search
+        </a>
+        
+        <!-- Search Page -->
+        <div id="searchPage">
+            <div class="search-section">
+                <div class="search-form">
+                    <div class="form-group">
+                        <label for="doctorName">Doctor Name</label>
+                        <input type="text" id="doctorName" class="form-control" placeholder="Enter doctor name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="specialty">Specialty</label>
+                        <select id="specialty" class="form-control">
+                            <option value="">All Specialties</option>
+                            <option value="Cardiology">Cardiology</option>
+                            <option value="Dermatology">Dermatology</option>
+                            <option value="Pediatrics">Pediatrics</option>
+                            <option value="Orthopedics">Orthopedics</option>
+                            <option value="Neurology">Neurology</option>
+                            <option value="Ophthalmology">Ophthalmology</option>
+                            <option value="Gynecology">Gynecology</option>
+                            <option value="Dentistry">Dentistry</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button class="btn btn-search">
+                            <i class="fas fa-search"></i> Search Doctors
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="doctors-grid" id="doctorsGrid">
+                <!-- Doctor cards will be generated here -->
+            </div>
+        </div>
+        
+        <!-- Consultation Page -->
+        <div id="consultationPage" class="consultation-page">
+            <div class="consultation-header">
+                <h1>Doctor Consultation</h1>
+                <p>Connect with your doctor instantly</p>
+            </div>
+            
+            <div class="consultation-content">
+                <div class="doctor-profile">
+                    <img src="" alt="Doctor" class="doctor-avatar" id="consultDoctorImage">
+                    <div class="doctor-profile-details">
+                        <h2 id="consultDoctorName">Dr. Sarah Johnson</h2>
+                        <span class="doctor-specialty" id="consultDoctorSpecialty">Cardiologist</span>
+                        <p id="consultDoctorEducation">MBBS, MD - Cardiology</p>
+                        <p id="consultDoctorExperience">10+ years of experience</p>
+                    </div>
+                </div>
+                
+                <div class="contact-options">
+                    <div class="option-card">
+                        <div class="option-header">
+                            <i class="fas fa-phone"></i>
+                            <h3>Audio Consultation</h3>
+                        </div>
+                        <div class="option-content">
+                            <p>Talk to the doctor over a secure audio call</p>
+                            <a href="tel:+916307843707" class="btn">Call Now</a>
+                            <button class="btn btn-attachment" onclick="toggleAttachmentOptions()">
+                                <i class="fas fa-paperclip"></i> Add Attachment
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="option-card">
+                        <div class="option-header">
+                            <i class="fas fa-video"></i>
+                            <h3>Video Consultation</h3>
+                        </div>
+                        <div class="option-content">
+                            <p>Have a face-to-face video consultation with the doctor</p>
+                            <a href="tel:+916307843707" class="btn btn-video">Video Call</a>
+                            <button class="btn btn-attachment" onclick="toggleAttachmentOptions()">
+                                <i class="fas fa-paperclip"></i> Add Attachment
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="attachmentOptions" style="display: none;">
+                        <div class="option-content">
+                            <h4>Select Attachment Type</h4>
+                            <div class="attachment-options">
+                                <div class="attachment-btn" onclick="attachFile('prescription')">
+                                    <i class="fas fa-file-prescription" style="font-size: 24px; margin-bottom: 5px;"></i>
+                                    <div>Prescription</div>
+                                </div>
+                                <div class="attachment-btn" onclick="attachFile('reports')">
+                                    <i class="fas fa-file-medical" style="font-size: 24px; margin-bottom: 5px;"></i>
+                                    <div>Reports</div>
+                                </div>
+                                <div class="attachment-btn" onclick="attachFile('images')">
+                                    <i class="fas fa-images" style="font-size: 24px; margin-bottom: 5px;"></i>
+                                    <div>Images</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Appointment Page -->
+        <div id="appointmentPage" class="appointment-page">
+            <div class="appointment-header">
+                <h1>Book Appointment</h1>
+                <p>Schedule your consultation with the doctor</p>
+            </div>
+            
+            <div class="appointment-content">
+                <div class="doctor-profile">
+                    <img src="" alt="Doctor" class="doctor-avatar" id="appointmentDoctorImage">
+                    <div class="doctor-profile-details">
+                        <h2 id="appointmentDoctorName">Dr. Sarah Johnson</h2>
+                        <span class="doctor-specialty" id="appointmentDoctorSpecialty">Cardiologist</span>
+                        <p id="appointmentDoctorEducation">MBBS, MD - Cardiology</p>
+                        <p id="appointmentDoctorExperience">10+ years of experience</p>
+                    </div>
+                </div>
+                
+                <div class="appointment-form">
+                    <form id="appointmentForm">
+                        <div class="form-group">
+                            <label for="patientName">Your Full Name</label>
+                            <input type="text" id="patientName" class="form-control" placeholder="Enter your name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="patientEmail">Email Address</label>
+                            <input type="email" id="patientEmail" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="patientPhone">Phone Number</label>
+                            <input type="tel" id="patientPhone" class="form-control" placeholder="Enter your phone number" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="appointmentDate">Preferred Date</label>
+                            <input type="date" id="appointmentDate" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="appointmentTime">Preferred Time</label>
+                            <select id="appointmentTime" class="form-control" required>
+                                <option value="">Select a time</option>
+                                <option value="09:00 AM">09:00 AM</option>
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="11:00 AM">11:00 AM</option>
+                                <option value="12:00 PM">12:00 PM</option>
+                                <option value="02:00 PM">02:00 PM</option>
+                                <option value="03:00 PM">03:00 PM</option>
+                                <option value="04:00 PM">04:00 PM</option>
+                                <option value="05:00 PM">05:00 PM</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reason">Reason for Appointment</label>
+                            <textarea id="reason" class="form-control" placeholder="Briefly describe your symptoms or reason for appointment" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="appointment-actions">
+                            <button type="button" class="btn btn-outline" onclick="goBackToSearch()">Cancel</button>
+                            <button type="submit" class="btn btn-confirm">Confirm Appointment</button>
+                        </div>
+                    </form>
+                    
+                    <div id="successMessage" class="success-message">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Appointment Booked Successfully!</h3>
+                        <p>You will receive a confirmation email shortly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample doctor data
+        const doctors = [
+            {
+                id: 1,
+                name: "Dr. Sarah Johnson",
+                specialty: "Cardiology",
+                education: "MBBS, MD - Cardiology",
+                experience: "10+ years of experience",
+                image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 2,
+                name: "Dr. Michael Chen",
+                specialty: "Dermatology",
+                education: "MBBS, MD - Dermatology",
+                experience: "8+ years of experience",
+                image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 3,
+                name: "Dr. Priya Sharma",
+                specialty: "Pediatrics",
+                education: "MBBS, MD - Pediatrics",
+                experience: "12+ years of experience",
+                image: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 4,
+                name: "Dr. Robert Brown",
+                specialty: "Orthopedics",
+                education: "MBBS, MS - Orthopedics",
+                experience: "15+ years of experience",
+                image: "https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 5,
+                name: "Dr. Emily Williams",
+                specialty: "Neurology",
+                education: "MBBS, DM - Neurology",
+                experience: "9+ years of experience",
+                image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 6,
+                name: "Dr. James Anderson",
+                specialty: "Ophthalmology",
+                education: "MBBS, MS - Ophthalmology",
+                experience: "11+ years of experience",
+                image: "https://images.unsplash.com/photo-1622902046581-55d7f52d09c1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=500&q=80"
+            }
+        ];
+        
+        // Initialize the page with doctor cards
+        document.addEventListener('DOMContentLoaded', function() {
+            renderDoctors(doctors);
+            
+            // Add event listener to search button
+            document.querySelector('.btn-search').addEventListener('click', function() {
+                const nameQuery = document.getElementById('doctorName').value.toLowerCase();
+                const specialtyQuery = document.getElementById('specialty').value;
+                
+                const filteredDoctors = doctors.filter(doctor => {
+                    const nameMatch = doctor.name.toLowerCase().includes(nameQuery);
+                    const specialtyMatch = specialtyQuery === '' || doctor.specialty === specialtyQuery;
+                    return nameMatch && specialtyMatch;
+                });
+                
+                renderDoctors(filteredDoctors);
+            });
+            
+            // Back to search event listener
+            document.getElementById('backButton').addEventListener('click', function() {
+                goBackToSearch();
+            });
+            
+            // Appointment form submission
+            document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                bookAppointment();
+            });
+            
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appointmentDate').setAttribute('min', today);
+        });
+        
+        // Render doctor cards
+        function renderDoctors(doctorsArray) {
+            const doctorsGrid = document.getElementById('doctorsGrid');
+            doctorsGrid.innerHTML = '';
+            
+            doctorsArray.forEach(doctor => {
+                const doctorCard = document.createElement('div');
+                doctorCard.className = 'doctor-card';
+                doctorCard.innerHTML = `
+                    <div class="doctor-image">
+                        <img src="${doctor.image}" alt="${doctor.name}">
+                    </div>
+                    <div class="doctor-info">
+                        <h3>${doctor.name}</h3>
+                        <span class="doctor-specialty">${doctor.specialty}</span>
+                        <p class="doctor-details">${doctor.education}</p>
+                        <p class="doctor-details">${doctor.experience}</p>
+                        <div class="doctor-actions">
+                            <button class="btn btn-sm" onclick="viewDoctor(${doctor.id})">
+                                <i class="fas fa-calendar"></i> Book Appointment
+                            </button>
+                            <button class="btn btn-sm btn-outline" onclick="consultDoctor(${doctor.id})">
+                                <i class="fas fa-video"></i> Consult Now
+                            </button>
+                        </div>
+                    </div>
+                `;
+                doctorsGrid.appendChild(doctorCard);
+            });
+        }
+        
+        // View doctor profile for appointment
+        function viewDoctor(doctorId) {
+            const doctor = doctors.find(d => d.id === doctorId);
+            
+            // Update appointment page with doctor info
+            document.getElementById('appointmentDoctorImage').src = doctor.image;
+            document.getElementById('appointmentDoctorName').textContent = doctor.name;
+            document.getElementById('appointmentDoctorSpecialty').textContent = doctor.specialty;
+            document.getElementById('appointmentDoctorEducation').textContent = doctor.education;
+            document.getElementById('appointmentDoctorExperience').textContent = doctor.experience;
+            
+            // Show appointment page, hide search page
+            document.getElementById('searchPage').style.display = 'none';
+            document.getElementById('appointmentPage').style.display = 'block';
+            document.getElementById('backButton').style.display = 'inline-block';
+        }
+        
+        // Consult with doctor
+        function consultDoctor(doctorId) {
+            const doctor = doctors.find(d => d.id === doctorId);
+            
+            // Update consultation page with doctor info
+            document.getElementById('consultDoctorImage').src = doctor.image;
+            document.getElementById('consultDoctorName').textContent = doctor.name;
+            document.getElementById('consultDoctorSpecialty').textContent = doctor.specialty;
+            document.getElementById('consultDoctorEducation').textContent = doctor.education;
+            document.getElementById('consultDoctorExperience').textContent = doctor.experience;
+            
+            // Show consultation page, hide search page
+            document.getElementById('searchPage').style.display = 'none';
+            document.getElementById('consultationPage').style.display = 'block';
+            document.getElementById('backButton').style.display = 'inline-block';
+        }
+        
+        // Go back to search page
+        function goBackToSearch() {
+            document.getElementById('searchPage').style.display = 'block';
+            document.getElementById('consultationPage').style.display = 'none';
+            document.getElementById('appointmentPage').style.display = 'none';
+            document.getElementById('backButton').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('appointmentForm').reset();
+        }
+        
+        // Book appointment
+        function bookAppointment() {
+            // In a real application, you would send this data to a server
+            const formData = {
+                doctor: document.getElementById('appointmentDoctorName').textContent,
+                patientName: document.getElementById('patientName').value,
+                patientEmail: document.getElementById('patientEmail').value,
+                patientPhone: document.getElementById('patientPhone').value,
+                date: document.getElementById('appointmentDate').value,
+                time: document.getElementById('appointmentTime').value,
+                reason: document.getElementById('reason').value
+            };
+            
+            console.log('Appointment booked:', formData);
+            
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Hide form
+            document.getElementById('appointmentForm').style.display = 'none';
+            
+            // You could redirect to a confirmation page here instead
+            // window.location.href = "appointment-confirmation.html";
+        }
+        
+        // Toggle Attachment Options
+        function toggleAttachmentOptions() {
+            const options = document.getElementById("attachmentOptions");
+            options.style.display = options.style.display === "none" ? "block" : "none";
+        }
+        
+        // Handle File Attachment
+        function attachFile(type) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            
+            // Set accept attribute based on file type
+            if (type === 'prescription') {
+                input.accept = '.pdf,.doc,.docx,image/*';
+            } else if (type === 'reports') {
+                input.accept = '.pdf,.doc,.docx,.xls,.xlsx,image/*';
+            } else if (type === 'images') {
+                input.accept = 'image/*';
+            }
+            
+            input.onchange = e => {
+                const file = e.target.files[0];
+                if (file) {
+                    alert(`File "${file.name}" attached successfully as ${type}`);
+                    // Here you would typically handle the file upload
+                }
+            };
+            
+            input.click();
+        }
+    </script>
+</body>
+</html>

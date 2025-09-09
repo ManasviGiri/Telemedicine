@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health QR System - Patient Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .home-button {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        z-index: 10;
+        display: inline-block;
+        padding: 0.5rem 1.5rem;
+        background-color: #2563eb;
+        color: white;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 9999px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        transition-property: all;
+        transition-duration: 300ms;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .home-button:hover {
+        background-color: #1d4ed8;
+        transform: scale(1.05);
+    }
+        
+        :root {
+            --primary: #3498db;
+            --primary-dark: #2980b9;
+            --secondary: #2ecc71;
+            --secondary-dark: #27ae60;
+            --accent: #9b59b6;
+            --doctor: #ff6b6b;
+            --doctor-dark: #ee5a52;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: white;
+            padding: 0 20px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .nav-tab {
+            padding: 18px 25px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray);
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+        }
+        
+        .nav-tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .nav-tab.doctor-tab.active {
+            color: var(--doctor);
+            border-bottom: 3px solid var(--doctor);
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 30px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            margin-bottom: 25px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .card.doctor-card {
+            border-left: 4px solid var(--doctor);
+        }
+        
+        .card h2 {
+            color: var(--dark);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+        }
+        
+        .card h2 i {
+            color: var(--primary);
+        }
+        
+        .card.doctor-card h2 i {
+            color: var(--doctor);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 16px 18px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px 28px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 5px;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--secondary-dark);
+        }
+        
+        .btn-doctor {
+            background: var(--doctor);
+        }
+        
+        .btn-doctor:hover {
+            background: var(--doctor-dark);
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .qr-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin: 25px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: var(--border-radius);
+        }
+        
+        #qrcode {
+            width: 220px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #ccc;
+            border-radius: 12px;
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+        }
+        
+        .qr-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .medical-history {
+            margin-top: 30px;
+        }
+        
+        .history-item {
+            padding: 20px;
+            border-bottom: 1px solid #f0f0f0;
+            background: #f9f9f9;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--secondary);
+            transition: var(--transition);
+        }
+        
+        .history-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .history-item:last-child {
+            border-bottom: none;
+        }
+        
+        .history-date {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .history-content {
+            color: var(--dark);
+            line-height: 1.8;
+        }
+        
+        .history-content p {
+            margin-bottom: 8px;
+        }
+        
+        .alert {
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .alert-success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .alert-info {
+            background: #e3f2fd;
+            color: #1565c0;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .alert-warning {
+            background: #fff8e1;
+            color: #f57c00;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .alert-doctor {
+            background: #ffebee;
+            color: #c62828;
+            border-left: 4px solid var(--doctor);
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .feature-card h3 {
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .feature-card p {
+            color: var(--gray);
+        }
+        
+        .download-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .qr-scanner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: var(--border-radius);
+        }
+        
+        .scanner-placeholder {
+            width: 250px;
+            height: 250px;
+            border: 2px dashed #ccc;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: white;
+        }
+        
+        .scanner-placeholder i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .help-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .help-option {
+            flex: 1;
+            min-width: 200px;
+            padding: 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .help-option:hover {
+            transform: translateY(-5px);
+        }
+        
+        .help-option i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .phone-number {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin: 15px 0;
+            text-decoration: none;
+        }
+        
+        /* Doctor specific styles */
+        .doctor-login {
+            margin-bottom: 25px;
+        }
+        
+        .doctor-section {
+            display: none;
+        }
+        
+        .doctor-authenticated .doctor-section {
+            display: block;
+        }
+        
+        .doctor-authenticated .doctor-login {
+            display: none;
+        }
+        
+        .record-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .doctor-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f0f9ff;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .doctor-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--doctor);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .doctor-details {
+            flex: 1;
+        }
+        
+        .doctor-name {
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .doctor-id {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .logout-btn {
+            background: none;
+            border: none;
+            color: var(--doctor);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin-top: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .nav-tab {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .tab-content {
+                padding: 20px;
+            }
+            
+            .qr-actions, .download-options, .help-options {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: white;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-heartbeat"></i> Health QR System</h1>
+            <p>Patient Portal - Manage your health records with secure QR codes</p>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-tab="generate">Generate QR</div>
+            <div class="nav-tab" data-tab="records">My Records</div>
+            <div class="nav-tab doctor-tab" data-tab="doctor">Doctor Access</div>
+            <div class="nav-tab" data-tab="help">Help</div>
+        </div>
+        
+        <div class="tab-content active" id="generate-tab">
+            <div class="card">
+                <h2><i class="fas fa-qrcode"></i> Generate Health QR Code</h2>
+                
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    <div>Your Aadhaar number is used to generate a unique patient ID. The same QR can be regenerated anytime using your Aadhaar number.</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="aadhaar-number"><i class="fas fa-id-card"></i> Aadhaar Number</label>
+                    <input type="text" class="form-control" id="aadhaar-number" placeholder="Enter 12-digit Aadhaar number">
+                </div>
+                
+                <div class="form-group">
+                    <label for="patient-name"><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" class="form-control" id="patient-name" placeholder="Enter your full name">
+                </div>
+                
+                <button class="btn btn-block" id="generate-btn">
+                    <i class="fas fa-qrcode"></i> Generate QR Code
+                </button>
+            </div>
+            
+            <div class="qr-section" id="qr-section" style="display: none;">
+                <h3>Your Health QR Code</h3>
+                <div id="qrcode"></div>
+                <p id="qr-info">This QR code contains your unique patient ID</p>
+                
+                <div id="patient-id" class="alert alert-success">
+                    <i class="fas fa-id-card"></i>
+                    <div>Patient ID: <span id="pid-value"></span></div>
+                </div>
+                
+                <div class="download-options">
+                    <button class="btn btn-secondary" id="download-png">
+                        <i class="fas fa-download"></i> Download PNG
+                    </button>
+                    <button class="btn" id="download-pdf">
+                        <i class="fas fa-file-pdf"></i> Download PDF
+                    </button>
+                    <button class="btn btn-secondary" id="print-qr">
+                        <i class="fas fa-print"></i> Print QR Code
+                    </button>
+                </div>
+            </div>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure & Private</h3>
+                    <p>Your health data is protected with encryption and secure access controls</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Always Accessible</h3>
+                    <p>Access your QR code anytime, even without internet connection</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>Easy to Regenerate</h3>
+                    <p>Generate a new QR code anytime using your Aadhaar number</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="records-tab">
+            <div class="card">
+                <h2><i class="fas fa-file-medical"></i> My Health Records</h2>
+                
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    <div>View your medical history by entering your Patient ID or by scanning your QR code.</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="records-patient-id"><i class="fas fa-id-card"></i> Patient ID</label>
+                    <input type="text" class="form-control" id="records-patient-id" placeholder="Enter your Patient ID">
+                </div>
+                
+                <button class="btn btn-block" id="view-records">
+                    <i class="fas fa-search"></i> View My Records
+                </button>
+                
+                <div class="qr-scanner">
+                    <h3><i class="fas fa-camera"></i> Or Scan Your QR Code</h3>
+                    <div class="scanner-placeholder">
+                        <i class="fas fa-qrcode"></i>
+                        <p>QR Scanner Placeholder</p>
+                    </div>
+                    <button class="btn">
+                        <i class="fas fa-camera"></i> Scan QR Code
+                    </button>
+                    <p class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        In a real application, this would activate your camera to scan QR codes
+                    </p>
+                </div>
+            </div>
+            
+            <div class="medical-history" id="medical-history">
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <div>Enter your Patient ID above to view your medical records</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="doctor-tab">
+            <div class="card doctor-card">
+                <h2><i class="fas fa-user-md"></i> Doctor Access Portal</h2>
+                
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    <div>Doctors can authenticate and add medical records for patients using their Patient ID.</div>
+                </div>
+                
+                <div class="doctor-login" id="doctor-login">
+                    <div class="form-group">
+                        <label for="doctor-id"><i class="fas fa-id-badge"></i> Doctor ID</label>
+                        <input type="text" class="form-control" id="doctor-id" placeholder="Enter your Doctor ID">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="doctor-password"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" class="form-control" id="doctor-password" placeholder="Enter your password">
+                    </div>
+                    
+                    <button class="btn btn-doctor btn-block" id="doctor-login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login as Doctor
+                    </button>
+                </div>
+                
+                <div class="doctor-section" id="doctor-section">
+                    <div class="doctor-info">
+                        <div class="doctor-avatar" id="doctor-avatar">D</div>
+                        <div class="doctor-details">
+                            <div class="doctor-name" id="doctor-name">Dr. Smith</div>
+                            <div class="doctor-id" id="doctor-display-id">ID: DOC-12345</div>
+                        </div>
+                        <button class="logout-btn" id="doctor-logout" title="Logout">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="doctor-patient-id"><i class="fas fa-id-card"></i> Patient ID</label>
+                        <input type="text" class="form-control" id="doctor-patient-id" placeholder="Enter Patient ID">
+                        <button class="btn btn-secondary" id="fetch-patient" style="margin-top: 10px;">
+                            <i class="fas fa-search"></i> Fetch Patient Details
+                        </button>
+                    </div>
+                    
+                    <div id="patient-details" style="display: none;">
+                        <div class="alert alert-info">
+                            <i class="fas fa-user"></i>
+                            <div>Patient: <span id="patient-detail-name">John Doe</span> | Aadhaar: <span id="patient-detail-aadhaar">XXXX-XXXX-1234</span></div>
+                        </div>
+                        
+                        <h3 style="margin: 20px 0 15px;"><i class="fas fa-file-medical"></i> Add Medical Record</h3>
+                        
+                        <div class="record-form">
+                            <div class="form-group">
+                                <label for="record-date"><i class="fas fa-calendar"></i> Date</label>
+                                <input type="date" class="form-control" id="record-date">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="record-symptoms"><i class="fas fa-stethoscope"></i> Symptoms</label>
+                                <textarea class="form-control" id="record-symptoms" placeholder="Describe patient symptoms"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="record-diagnosis"><i class="fas fa-diagnoses"></i> Diagnosis</label>
+                                <textarea class="form-control" id="record-diagnosis" placeholder="Enter diagnosis"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="record-medicines"><i class="fas fa-pills"></i> Prescribed Medicines</label>
+                                <textarea class="form-control" id="record-medicines" placeholder="List prescribed medicines and dosage"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="record-notes"><i class="fas fa-notes-medical"></i> Additional Notes</label>
+                                <textarea class="form-control" id="record-notes" placeholder="Any additional notes or recommendations"></textarea>
+                            </div>
+                            
+                            <button class="btn btn-doctor btn-block" id="add-record-btn">
+                                <i class="fas fa-plus-circle"></i> Add Medical Record
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card doctor-card">
+                <h2><i class="fas fa-history"></i> Patient Medical History</h2>
+                
+                <div class="medical-history" id="doctor-medical-history">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        <div>Enter a Patient ID and click "Fetch Patient Details" to view medical history</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="help-tab">
+            <div class="card">
+                <h2><i class="fas fa-question-circle"></i> Help & Support</h2>
+                
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    <div>Need assistance? Contact our support team or explore the resources below.</div>
+                </div>
+                
+                <div class="help-options">
+                    <div class="help-option">
+                        <i class="fas fa-phone"></i>
+                        <h3>Call Support</h3>
+                        <p>Speak directly with our support team</p>
+                        <a href="tel:+18001234567" class="phone-number">
+                            <i class="fas fa-phone"></i> +1 (800) 123-4567
+                        </a>
+                        <button class="btn">
+                            <i class="fas fa-phone"></i> Call Now
+                        </button>
+                    </div>
+                    
+                    <div class="help-option">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email Support</h3>
+                        <p>Send us an email for assistance</p>
+                        <p>support@healthqrsystem.com</p>
+                        <button class="btn">
+                            <i class="fas fa-envelope"></i> Send Email
+                        </button>
+                    </div>
+                    
+                    <div class="help-option">
+                        <i class="fas fa-comments"></i>
+                        <h3>Live Chat</h3>
+                        <p>Chat with our support team in real-time</p>
+                        <button class="btn">
+                            <i class="fas fa-comments"></i> Start Chat
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-1"></i>
+                        </div>
+                        <h3>Generate Your QR</h3>
+                        <p>Create your unique health QR code using your Aadhaar number</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-2"></i>
+                        </div>
+                        <h3>Share with Doctors</h3>
+                        <p>Show your QR code to healthcare providers during consultations</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-3"></i>
+                        </div>
+                        <h3>Access Records</h3>
+                        <p>View your complete medical history using your Patient ID</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Health QR System &copy; 2023 | Secure Medical Record Access</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab switching functionality
+            const tabs = document.querySelectorAll('.nav-tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to current tab and content
+                    tab.classList.add('active');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+            
+            // Generate QR code from Aadhaar
+            document.getElementById('generate-btn').addEventListener('click', function() {
+                const aadhaar = document.getElementById('aadhaar-number').value;
+                const name = document.getElementById('patient-name').value;
+                
+                if (!aadhaar || aadhaar.length !== 12 || isNaN(aadhaar)) {
+                    alert('Please enter a valid 12-digit Aadhaar number');
+                    return;
+                }
+                
+                if (!name) {
+                    alert('Please enter your name');
+                    return;
+                }
+                
+                // Generate patient ID from Aadhaar (hashing for demonstration)
+                const patientId = 'PAT-' + hashCode(aadhaar).toString().substring(0, 8).toUpperCase();
+                
+                // Store/update patient data
+                let patientData = JSON.parse(localStorage.getItem(patientId)) || {
+                    aadhaar: aadhaar,
+                    name: name,
+                    patientId: patientId,
+                    records: []
+                };
+                
+                // Update name if changed
+                patientData.name = name;
+                localStorage.setItem(patientId, JSON.stringify(patientData));
+                
+                // Display patient ID
+                document.getElementById('pid-value').textContent = patientId;
+                
+                // Show QR section
+                document.getElementById('qr-section').style.display = 'flex';
+                
+                // Generate QR code with patient data
+                generateQRCode(patientId);
+            });
+            
+            // View medical records
+            document.getElementById('view-records').addEventListener('click', function() {
+                const patientId = document.getElementById('records-patient-id').value;
+                
+                if (!patientId) {
+                    alert('Please enter your Patient ID');
+                    return;
+                }
+                
+                // Get patient data
+                const patientData = JSON.parse(localStorage.getItem(patientId));
+                
+                if (!patientData) {
+                    alert('No records found for this Patient ID');
+                    return;
+                }
+                
+                // Display medical history
+                displayMedicalHistory(patientId, 'medical-history');
+            });
+            
+            // Download QR as PNG
+            document.getElementById('download-png').addEventListener('click', function() {
+                const patientId = document.getElementById('pid-value').textContent;
+                if (!patientId) {
+                    alert('Please generate a QR code first');
+                    return;
+                }
+                
+                // Use html2canvas to capture the QR code as an image
+                html2canvas(document.getElementById('qrcode')).then(canvas => {
+                    // Convert canvas to image data URL
+                    const imageData = canvas.toDataURL('image/png');
+                    
+                    // Create a temporary link element to download the image
+                    const link = document.createElement('a');
+                    link.href = imageData;
+                    link.download = `health-qr-${patientId}.png`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    
+                    alert('QR code downloaded as PNG image');
+                });
+            });
+            
+            // Download QR as PDF
+            document.getElementById('download-pdf').addEventListener('click', function() {
+                const patientId = document.getElementById('pid-value').textContent;
+                if (!patientId) {
+                    alert('Please generate a QR code first');
+                    return;
+                }
+                
+                // In a real application, this would generate a PDF with the QR code
+                // For demonstration, we'll create a simple PDF download
+                alert('PDF download functionality would be implemented with a PDF generation library');
+                
+                // Simulate PDF download
+                const link = document.createElement('a');
+                link.href = 'data:application/pdf;base64,simulated-pdf-content';
+                link.download = `health-qr-${patientId}.pdf`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            });
+            
+            // Print QR code
+            document.getElementById('print-qr').addEventListener('click', function() {
+                const patientId = document.getElementById('pid-value').textContent;
+                if (!patientId) {
+                    alert('Please generate a QR code first');
+                    return;
+                }
+                
+                window.print();
+            });
+            
+            // Doctor authentication
+            document.getElementById('doctor-login-btn').addEventListener('click', function() {
+                const doctorId = document.getElementById('doctor-id').value;
+                const password = document.getElementById('doctor-password').value;
+                
+                if (!doctorId || !password) {
+                    alert('Please enter both Doctor ID and password');
+                    return;
+                }
+                
+                // In a real application, this would verify credentials with a server
+                // For demonstration, we'll use a simple hardcoded check
+                if (doctorId === 'DOC123' && password === 'doctor123') {
+                    // Set doctor info
+                    const doctorInfo = {
+                        id: doctorId,
+                        name: 'Dr. Smith',
+                        avatar: 'DS'
+                    };
+                    
+                    // Store in session
+                    sessionStorage.setItem('doctorAuth', JSON.stringify(doctorInfo));
+                    
+                    // Update UI
+                    document.getElementById('doctor-section').classList.add('doctor-authenticated');
+                    document.getElementById('doctor-name').textContent = doctorInfo.name;
+                    document.getElementById('doctor-display-id').textContent = `ID: ${doctorInfo.id}`;
+                    document.getElementById('doctor-avatar').textContent = doctorInfo.avatar;
+                    
+                    // Show doctor section
+                    document.getElementById('doctor-login').style.display = 'none';
+                    document.getElementById('doctor-section').style.display = 'block';
+                } else {
+                    alert('Invalid Doctor ID or password. For demo use: DOC123 / doctor123');
+                }
+            });
+            
+            // Doctor logout
+            document.getElementById('doctor-logout').addEventListener('click', function() {
+                sessionStorage.removeItem('doctorAuth');
+                document.getElementById('doctor-login').style.display = 'block';
+                document.getElementById('doctor-section').style.display = 'none';
+                document.getElementById('doctor-id').value = '';
+                document.getElementById('doctor-password').value = '';
+            });
+            
+            // Fetch patient details for doctor
+            document.getElementById('fetch-patient').addEventListener('click', function() {
+                const patientId = document.getElementById('doctor-patient-id').value;
+                
+                if (!patientId) {
+                    alert('Please enter a Patient ID');
+                    return;
+                }
+                
+                // Get patient data
+                const patientData = JSON.parse(localStorage.getItem(patientId));
+                
+                if (!patientData) {
+                    alert('No patient found with this ID');
+                    return;
+                }
+                
+                // Display patient details
+                document.getElementById('patient-detail-name').textContent = patientData.name;
+                document.getElementById('patient-detail-aadhaar').textContent = 
+                    `${patientData.aadhaar.substring(0, 4)}-${patientData.aadhaar.substring(4, 8)}-${patientData.aadhaar.substring(8)}`;
+                
+                document.getElementById('patient-details').style.display = 'block';
+                
+                // Display medical history
+                displayMedicalHistory(patientId, 'doctor-medical-history');
+            });
+            
+            // Add medical record
+            document.getElementById('add-record-btn').addEventListener('click', function() {
+                const patientId = document.getElementById('doctor-patient-id').value;
+                
+                if (!patientId) {
+                    alert('Please fetch patient details first');
+                    return;
+                }
+                
+                const date = document.getElementById('record-date').value;
+                const symptoms = document.getElementById('record-symptoms').value;
+                const diagnosis = document.getElementById('record-diagnosis').value;
+                const medicines = document.getElementById('record-medicines').value;
+                const notes = document.getElementById('record-notes').value;
+                
+                if (!date) {
+                    alert('Please enter the date of consultation');
+                    return;
+                }
+                
+                // Get patient data
+                const patientData = JSON.parse(localStorage.getItem(patientId));
+                
+                if (!patientData) {
+                    alert('Patient not found');
+                    return;
+                }
+                
+                // Create new record
+                const newRecord = {
+                    date: date,
+                    symptoms: symptoms,
+                    diagnosis: diagnosis,
+                    medicines: medicines,
+                    notes: notes,
+                    doctor: document.getElementById('doctor-name').textContent
+                };
+                
+                // Add to patient records
+                patientData.records.push(newRecord);
+                
+                // Save updated data
+                localStorage.setItem(patientId, JSON.stringify(patientData));
+                
+                // Regenerate QR code to include updated record count
+                generateQRCode(patientId);
+                
+                // Clear form
+                document.getElementById('record-date').value = '';
+                document.getElementById('record-symptoms').value = '';
+                document.getElementById('record-diagnosis').value = '';
+                document.getElementById('record-medicines').value = '';
+                document.getElementById('record-notes').value = '';
+                
+                // Refresh medical history display
+                displayMedicalHistory(patientId, 'doctor-medical-history');
+                
+                alert('Medical record added successfully!');
+            });
+            
+            // Helper function to generate QR code
+            function generateQRCode(patientId) {
+                const patientData = JSON.parse(localStorage.getItem(patientId));
+                
+                // Clear existing QR code
+                document.getElementById("qrcode").innerHTML = "";
+                
+                // Create QR content with patient data
+                const qrContent = JSON.stringify({
+                    patientId: patientData.patientId,
+                    name: patientData.name,
+                    lastUpdate: new Date().toISOString().split('T')[0],
+                    recordCount: patientData.records.length
+                });
+                
+                // Generate new QR code
+                new QRCode(document.getElementById("qrcode"), {
+                    text: qrContent,
+                    width: 200,
+                    height: 200,
+                    colorDark: "#3498db",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            }
+            
+            // Helper function to display medical history
+            function displayMedicalHistory(patientId, containerId) {
+                // Get patient data
+                const patientData = JSON.parse(localStorage.getItem(patientId));
+                
+                if (!patientData) {
+                    return;
+                }
+                
+                // Display medical history
+                const historyContainer = document.getElementById(containerId);
+                historyContainer.innerHTML = '<h3>Medical History</h3>';
+                
+                if (patientData.records.length === 0) {
+                    historyContainer.innerHTML += `
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            <div>No medical records found for this Patient ID</div>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Sort records by date (newest first)
+                patientData.records.sort((a, b) => new Date(b.date) - new Date(a.date));
+                
+                patientData.records.forEach(record => {
+                    const recordElement = document.createElement('div');
+                    recordElement.className = 'history-item';
+                    
+                    let recordHtml = `
+                        <div class="history-date"><i class="fas fa-calendar-alt"></i> ${record.date}</div>
+                        <div class="history-content">
+                    `;
+                    
+                    if (record.doctor) {
+                        recordHtml += `<p><strong>Doctor:</strong> ${record.doctor}</p>`;
+                    }
+                    
+                    recordHtml += `
+                            <p><strong>Symptoms:</strong> ${record.symptoms || 'Not specified'}</p>
+                            <p><strong>Diagnosis:</strong> ${record.diagnosis || 'Not specified'}</p>
+                            <p><strong>Medicines:</strong> ${record.medicines || 'Not specified'}</p>
+                    `;
+                    
+                    if (record.notes) {
+                        recordHtml += `<p><strong>Notes:</strong> ${record.notes}</p>`;
+                    }
+                    
+                    recordHtml += `</div>`;
+                    recordElement.innerHTML = recordHtml;
+                    
+                    historyContainer.appendChild(recordElement);
+                });
+            }
+            
+            // Helper function to generate hash code
+            function hashCode(str) {
+                let hash = 0;
+                for (let i = 0; i < str.length; i++) {
+                    hash = ((hash << 5) - hash) + str.charCodeAt(i);
+                    hash |= 0; // Convert to 32bit integer
+                }
+                return Math.abs(hash);
+            }
+            
+            // Check if doctor is already authenticated
+            const doctorAuth = sessionStorage.getItem('doctorAuth');
+            if (doctorAuth) {
+                const doctorInfo = JSON.parse(doctorAuth);
+                document.getElementById('doctor-name').textContent = doctorInfo.name;
+                document.getElementById('doctor-display-id').textContent = `ID: ${doctorInfo.id}`;
+                document.getElementById('doctor-avatar').textContent = doctorInfo.avatar;
+                document.getElementById('doctor-login').style.display = 'none';
+                document.getElementById('doctor-section').style.display = 'block';
+            }
+        });
+    </script>
+    <a href="index.html" class="home-button">
+        Return Home
+    </a>
+</body>
+</html>

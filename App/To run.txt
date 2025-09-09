@@ -1,0 +1,12 @@
+To run Backend->
+
+1.Install dependencies:
+pip install -r requirements.txt
+
+2.Run Backend:
+PS C:\Users\manas\Desktop\App\backend> python app.py
+
+To run Frontend->
+PS C:\Users\manas\Desktop\App\frontend> python -m http.server 5500
+
+http://127.0.0.1:5500/frontend/index.html?fever=Yes&cough=Yes&fatigue=Yes&breathing=Yes&age=45&gender=Male&bp=Normal&cholesterol=Normal

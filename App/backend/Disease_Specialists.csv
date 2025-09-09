@@ -1,0 +1,87 @@
+Disease,Specialist Doctor
+Asthma,Pulmonologist
+Influenza,General Physician / Infectious Disease Specialist
+Common Cold,General Physician / ENT Specialist
+Eczema,Dermatologist
+Hyperthyroidism,Endocrinologist
+Migraine,Neurologist
+Gastroenteritis,Gastroenterologist
+Urinary Tract Infection / UTI,Urologist / General Physician
+Pneumonia,Pulmonologist / General Physician
+Depression,Psychiatrist / Psychologist
+Liver Cancer,Oncologist / Hepatologist
+Kidney Cancer,Urologist / Oncologist
+Pancreatitis,Gastroenterologist
+Rheumatoid Arthritis,Rheumatologist
+Ulcerative Colitis,Gastroenterologist
+Bronchitis,Pulmonologist / General Physician
+Allergic Rhinitis,ENT Specialist / Allergist
+Stroke,Neurologist / Cardiologist
+Diabetes,Endocrinologist / Diabetologist
+Osteoporosis,Endocrinologist / Orthopedist
+Hypertension,Cardiologist / General Physician
+Hypothyroidism,Endocrinologist
+Psoriasis,Dermatologist
+Rubella,General Physician / Infectious Disease Specialist
+Cirrhosis,Hepatologist / Gastroenterologist
+Conjunctivitis (Pink Eye),Ophthalmologist
+Muscular Dystrophy,Neurologist / Geneticist
+Bipolar Disorder,Psychiatrist
+Cerebral Palsy,Neurologist / Pediatrician / Rehabilitation Specialist
+Colorectal Cancer,Gastroenterologist / Oncologist
+Hypertensive Heart Disease,Cardiologist
+Multiple Sclerosis,Neurologist
+Myocardial Infarction (Heart Attack),Cardiologist
+Osteoarthritis,Orthopedist / Rheumatologist
+Atherosclerosis,Cardiologist / Vascular Specialist
+Chronic Obstructive Pulmonary Disease (COPD),Pulmonologist
+Epilepsy,Neurologist
+Obsessive-Compulsive Disorder,Psychiatrist / Psychologist
+Tuberculosis,Pulmonologist / Infectious Disease Specialist
+Cataracts,Ophthalmologist
+Autism Spectrum Disorder (ASD),Pediatrician / Neurologist / Psychologist
+Crohn's Disease,Gastroenterologist
+Hyperglycemia,Endocrinologist / Diabetologist
+Melanoma,Dermatologist / Oncologist
+Ovarian Cancer,Gynecologist / Oncologist
+Turner Syndrome,Endocrinologist / Geneticist
+Zika Virus,Infectious Disease Specialist / General Physician
+Cholera,Infectious Disease Specialist / General Physician
+Endometriosis,Gynecologist
+Down Syndrome,Pediatrician / Geneticist / Endocrinologist
+Ebola Virus,Infectious Disease Specialist
+Klinefelter Syndrome,Endocrinologist / Geneticist
+Lyme Disease,Infectious Disease Specialist / Rheumatologist
+Pancreatic Cancer,Gastroenterologist / Oncologist
+Pneumothorax,Pulmonologist / Thoracic Surgeon
+Appendicitis,General Surgeon
+Esophageal Cancer,Gastroenterologist / Oncologist
+HIV/AIDS,Infectious Disease Specialist
+Marfan Syndrome,Cardiologist / Geneticist
+Polycystic Ovary Syndrome (PCOS),Gynecologist / Endocrinologist
+Systemic Lupus Erythematosus,Rheumatologist
+Typhoid Fever,Infectious Disease Specialist / General Physician
+Breast Cancer,Oncologist / Surgical Oncologist
+Measles,General Physician / Infectious Disease Specialist
+Osteomyelitis,Orthopedist / Infectious Disease Specialist
+Polio,Neurologist / Rehabilitation Specialist
+Chronic Kidney Disease,Nephrologist
+Hepatitis B,Hepatologist / Infectious Disease Specialist
+Prader-Willi Syndrome,Pediatrician / Endocrinologist / Geneticist
+Thyroid Cancer,Endocrinologist / Oncologist
+Bladder Cancer,Urologist / Oncologist
+Otitis Media (Ear Infection),ENT Specialist
+Alzheimer’s Disease,Neurologist / Geriatrician
+Dementia,Neurologist / Geriatrician
+Diverticulitis,Gastroenterologist / General Surgeon
+Lung Cancer,Pulmonologist / Oncologist
+Mumps,General Physician / Infectious Disease Specialist
+Cholecystitis,General Surgeon / Gastroenterologist
+Prostate Cancer,Urologist / Oncologist
+Schizophrenia,Psychiatrist
+Gout,Rheumatologist / General Physician
+Testicular Cancer,Urologist / Oncologist
+Tonsillitis,ENT Specialist
+Williams Syndrome,Pediatrician / Geneticist / Cardiologist
+Rabies,Infectious Disease Specialist / General Physician
+Chickenpox,General Physician / Infectious Disease Specialist

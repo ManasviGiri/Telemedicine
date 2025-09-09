@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nabha Pharmacy Stock</title>
+  <style>
+     .home-button {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        z-index: 10;
+        display: inline-block;
+        padding: 0.5rem 1.5rem;
+        background-color: #2563eb;
+        color: white;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 9999px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        transition-property: all;
+        transition-duration: 300ms;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .home-button:hover {
+        background-color: #1d4ed8;
+        transform: scale(1.05);
+    }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #eef2f7; margin: 0; padding: 0; color: #333;}
+    header { background: linear-gradient(90deg,#1976d2,#42a5f5); color:white; padding:15px 20px; display:flex; align-items:center; justify-content:center; gap:12px; box-shadow:0 4px 12px rgba(0,0,0,0.2);}
+    header h1 { margin:0; font-size:26px; font-weight:700; letter-spacing:1px;}
+    .container { max-width:1200px; margin:30px auto; padding:0 15px;}
+    .controls { display:flex; justify-content:center; gap:15px; margin-bottom:20px; flex-wrap:wrap;}
+    input[type="text"], select, input[type="file"] { padding:12px 18px; border-radius:15px; border:1px solid #ccc; font-size:16px; outline:none; background:#fff; cursor:pointer; transition:0.3s; box-shadow:0 2px 6px rgba(0,0,0,0.05);}
+    input[type="text"]:focus, select:focus, input[type="file"]:focus { border-color:#1976d2; box-shadow:0 0 10px rgba(25,118,210,0.2); }
+    .pharmacy-card { background:linear-gradient(145deg,#ffffff,#f2f7ff); border-radius:20px; padding:22px; margin:15px 0; box-shadow:0 8px 20px rgba(0,0,0,0.08); transition:transform 0.4s ease, box-shadow 0.4s ease; position:relative; overflow:hidden;}
+    .pharmacy-card:hover { transform:translateY(-8px); box-shadow:0 12px 25px rgba(0,0,0,0.15); }
+    .pharmacy-card h2 { color:#1976d2; margin-bottom:6px; font-size:22px;}
+    .pharmacy-card p { margin:4px 0; color:#555; font-size:15px; }
+    .pharmacy-card h3 { margin-top:15px; color:#d32f2f; font-size:17px; }
+    .pharmacy-card ul { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .pharmacy-card li { padding:6px 14px; border-radius:18px; font-size:14px; font-weight:600; }
+    .stock-high { background:#e3f2fd; color:#0d47a1; }
+    .stock-medium { background:#fff3e0; color:#ef6c00; }
+    .stock-low { background:#ffebee; color:#c62828; }
+    .matched { box-shadow: 0 0 0 3px rgba(255,235,59,0.14) inset; border-radius:14px; }
+    .contact-btn { padding:10px 16px; border:none; border-radius:12px; cursor:pointer; color:white; margin-right:8px; font-size:14px; font-weight:600; transition:0.3s transform, 0.3s box-shadow;}
+    .contact-btn:hover { transform:scale(1.05); box-shadow:0 6px 15px rgba(0,0,0,0.15); }
+    .call-btn { background:linear-gradient(45deg,#4caf50,#66bb6a); }
+    .whatsapp-btn { background:linear-gradient(45deg,#25D366,#1ebe5d); }
+    .info { text-align:center; margin:8px 0; color:#333; }
+    @media (max-width:700px) { .pharmacy-card ul { flex-direction:column; } .controls { flex-direction:column; align-items:stretch; } input[type="text"], select, input[type="file"] { width:100%; } }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://img.icons8.com/emoji/48/000000/pill-emoji.png" width="28" />
+    <h1>Nabha Pharmacy Stock</h1>
+  </header>
+
+  <div class="container">
+    <div class="controls">
+      <input type="file" id="prescription" accept="image/*">
+      <input type="text" id="searchBox" placeholder="🔍 Search medicine..." onkeyup="searchMedicine()">
+      <select id="pharmacySelect" onchange="filterPharmacy()">
+        <option value="all">All Pharmacies</option>
+      </select>
+    </div>
+
+    <div id="info" class="info"></div>
+    <div id="pharmacyList"></div>
+  </div>
+
+  <!-- Fuse.js -->
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2/dist/fuse.min.js"></script>
+  <!-- Tesseract.js -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.1.1/dist/tesseract.min.js"></script>
+
+  <script>
+  const apiUrl = "https://script.google.com/macros/s/AKfycbyRoBgCKmQrjAaqQ-bPxudzx9XyaIIkruNuwaVNSwP3A0-WsuBeo69xAbSCkQaKIi9hkw/exec";
+  let allData = [];
+  let medicineNames = [
+    "Paracetamol","Amoxicillin","ORS Sachet","Ibuprofen","Azithromycin","Metformin","Vitamin C Tabs","Insulin Vial","Cough Syrup","Multivitamins","Vitamin D Tabs","Glucose Powder","Cetirizine","Calcium Tablets","Iron Supplements","Diclofenac","Omeprazole","Ranitidine","Levocetirizine","Pantoprazole","Aspirin","Salbutamol","Prednisolone","Montelukast","Fexofenadine","Metoprolol","Atorvastatin","Losartan","Clopidogrel","Cefixime","Ceftriaxone"
+  ];
+
+  async function fetchData() {
+    try {
+      const res = await fetch(apiUrl);
+      const data = await res.json();
+      allData = data;
+      populateDropdown(data);
+      displayPharmacies(data);
+    } catch (err) {
+      console.error(err);
+      document.getElementById("pharmacyList").innerHTML = "<p>⚠️ Failed to load data.</p>";
+    }
+  }
+
+  function populateDropdown(data) {
+    const select = document.getElementById("pharmacySelect");
+    data.forEach(p => {
+      let opt = document.createElement("option");
+      opt.value = p.name;
+      opt.textContent = p.name;
+      select.appendChild(opt);
+    });
+  }
+
+  function filterPharmacy(meds = null) {
+    const selected = document.getElementById("pharmacySelect").value;
+    const query = document.getElementById("searchBox").value.trim().toLowerCase();
+    let filtered = allData.slice();
+
+    if (selected !== "all") filtered = filtered.filter(p => p.name === selected);
+
+    if (meds && meds.length) {
+      filtered = filtered.map(pharmacy => {
+        const fusePh = new Fuse(pharmacy.medicines, { keys: ['name'], threshold: 0.32 });
+        let matched = [];
+        meds.forEach(ex => {
+          const results = fusePh.search(ex);
+          results.forEach(r => {
+            if (r.score <= 0.32 && !matched.some(m => m.name === r.item.name)) {
+              matched.push(r.item);
+            }
+          });
+        });
+        return { ...pharmacy, medicines: matched };
+      }).filter(p => p.medicines.length > 0);
+
+      filtered.sort((a,b) => b.medicines.length - a.medicines.length);
+
+      if (!filtered.length) {
+        document.getElementById("info").innerText = "❌ No pharmacies stock the medicines found in prescription.";
+        document.getElementById("pharmacyList").innerHTML = "";
+        return;
+      } else {
+        document.getElementById("info").innerText = `Showing pharmacies that stock ${meds.join(", ")}`;
+      }
+    } else {
+      document.getElementById("info").innerText = "";
+      if (query) {
+        filtered = filtered.map(p => {
+          let medsList = p.medicines.filter(med => med.name.toLowerCase().includes(query));
+          return { ...p, medicines: medsList };
+        }).filter(p => p.medicines.length > 0);
+
+        filtered.sort((a,b) => b.medicines.length - a.medicines.length);
+      }
+    }
+
+    displayPharmacies(filtered);
+  }
+
+  function searchMedicine() { filterPharmacy(); }
+
+  function displayPharmacies(data) {
+    const list = document.getElementById("pharmacyList");
+    list.innerHTML = "";
+    if (!data.length) { list.innerHTML = "<p>❌ No pharmacies found.</p>"; return; }
+
+    data.forEach(pharmacy => {
+      let card = document.createElement("div");
+      card.className = "pharmacy-card";
+      const medsHtml = pharmacy.medicines.map(m => {
+        let stockClass = m.stock > 20 ? 'stock-high' : m.stock > 5 ? 'stock-medium' : 'stock-low';
+        return `<li class="${stockClass} matched">${m.name}</li>`;
+      }).join('');
+
+      card.innerHTML = `
+        <h2>${pharmacy.name}</h2>
+        <p><b>📍 Address:</b> ${pharmacy.address || '—'}</p>
+        <p><b>⏰ Updated:</b> ${pharmacy.updatedAt || '—'}</p>
+        <h3>Available Medicines:</h3>
+        <ul>${medsHtml}</ul>
+        <div style="margin-top:14px;">
+          <button class="contact-btn call-btn" onclick="callPharmacy('${pharmacy.contact || ''}')">📞 Call Us</button>
+          <button class="contact-btn whatsapp-btn" onclick="whatsappPharmacy('${pharmacy.contact || ''}')">💬 WhatsApp</button>
+        </div>
+      `;
+      list.appendChild(card);
+    });
+  }
+
+  function callPharmacy(number) { if (!number) return alert("No number available"); window.location.href = `tel:${number}`; }
+  function whatsappPharmacy(number) {
+    if (!number) return alert("No number available");
+    let clean = number.replace(/\D/g,'');
+    window.open(`https://wa.me/${clean}`, "_blank");
+  }
+
+  // OCR handler
+  document.getElementById("prescription").addEventListener("change", async function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    document.getElementById("info").innerText = "Processing prescription…";
+
+    try {
+      const imageUrl = URL.createObjectURL(file);
+      const { data: { text } } = await Tesseract.recognize(imageUrl, 'eng', { logger: m => console.log(m) });
+      URL.revokeObjectURL(imageUrl);
+      console.log("OCR raw text:", text);
+
+      // remove dosage numbers, common units, and filler stopwords
+      const stopwords = ["quantity","oral","suspension","syrup","tablet","cap","capsule","mg","ml","day","daily","dose","sugar","free","every","times","attached","attachd","form","two","prescriptions","x"];
+      let cleaned = text
+        .replace(/[\r\n]+/g, ' ')
+        .replace(/\d+\s*(mg|ml|g|mcg|iu)/gi, '')
+        .replace(/[^\w\s]/g, ' ')
+        .toLowerCase()
+        .split(/\s+/)
+        .filter(w => w && !stopwords.includes(w))
+        .join(" ");
+
+      console.log("OCR cleaned text:", cleaned);
+
+      const fuseCanon = new Fuse(medicineNames, { includeScore:true, threshold: 0.3 });
+      const tokens = cleaned.split(' ').filter(Boolean);
+
+      const extractedSet = new Set();
+      fuseCanon.search(cleaned).forEach(r => { if (r.score <= 0.3) extractedSet.add(r.item); });
+      tokens.forEach(tok => {
+        if (tok.length < 3) return;
+        fuseCanon.search(tok).forEach(r => { if (r.score <= 0.3) extractedSet.add(r.item); });
+      });
+
+      const extractedMeds = [...extractedSet];
+      console.log("Extracted meds:", extractedMeds);
+
+      if (extractedMeds.length === 0) {
+        document.getElementById("info").innerText = "❌ No recognizable medicines in prescription.";
+        document.getElementById("pharmacyList").innerHTML = "";
+        return;
+      }
+
+      filterPharmacy(extractedMeds);
+    } catch (err) {
+      console.error("OCR error:", err);
+      document.getElementById("info").innerText = "❌ Failed to process prescription.";
+    }
+  });
+
+  fetchData();
+</script>
+<a href="index.html" class="home-button">
+  Return Home
+</a>
+
+</body>
+</html>

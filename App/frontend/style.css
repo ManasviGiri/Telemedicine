@@ -1,0 +1,284 @@
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/* Dropdown animation for Know More */
+.extra-info {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+  background: #f9fbff;
+  margin-top: 8px;
+  padding: 0 10px;
+  border-left: 3px solid #4a90e2;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #234;
+}
+/* Slider inside Know More */
+.slider {
+  position: relative;
+  overflow: hidden;
+  min-height: 80px;
+}
+
+.slide {
+  display: none;
+  padding: 10px 0;
+  font-size: 14px;
+  color: #234;
+  animation: fadeSlide 0.4s ease-in-out;
+}
+
+.slide.active {
+  display: block;
+}
+
+.prev-btn, .next-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 28px;
+  text-align: center;
+  opacity: 0.8;
+}
+
+.prev-btn:hover, .next-btn:hover {
+  opacity: 1;
+}
+
+.prev-btn { left: -10px; }
+.next-btn { right: -10px; }
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.extra-info.open {
+  padding: 10px;
+}
+
+/* Body Styling */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #d4e9ff, #a8cfff);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  color: #1a4e8a;
+}
+
+/* Wrapper */
+.wrapper {
+  max-width: 900px;
+  width: 100%;
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+header h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #003366;
+  margin-bottom: 10px;
+}
+header p {
+  font-size: 15px;
+  color: #234;
+  opacity: 0.8;
+}
+
+/* Form Container */
+.container {
+  background: #fff;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  animation: fadeIn 0.7s ease-in-out;
+}
+
+/* Grid Layout for Inputs */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+.field label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+.field input,
+.field select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd;
+  border-radius: 10px;
+  background: #f9fbff;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+.field input:focus,
+.field select:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 6px rgba(74,144,226,0.4);
+  background: #fff;
+}
+
+/* Button */
+button {
+  margin-top: 25px;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #66a6ff, #89f7fe);
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+button:hover {
+  background: linear-gradient(135deg, #4a90e2, #6dd5ed);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+/* Results Box */
+#results {
+  margin-top: 30px;
+  padding: 20px;
+  background: #f5faff;
+  border-radius: 14px;
+  border: 1px solid #ccd;
+  box-shadow: inset 2px 2px 6px rgba(0,0,0,0.05);
+}
+#results h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  color: #003366;
+}
+#results ul {
+  list-style: none;
+}
+#results li {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e0e8f5;
+}
+#results li:last-child {
+  border-bottom: none;
+}
+
+/* Confidence Progress Bar */
+.confidence-bar {
+  margin: 6px 0;
+  height: 8px;
+  border-radius: 6px;
+  background: #e0ecff;
+  overflow: hidden;
+}
+.confidence-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4a90e2, #66ccff);
+  transition: width 0.6s ease;
+}
+
+/* Specialist Badge */
+.specialist {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  background: #dfffe0;
+  color: #046d2a;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+
+
+
+
+
+
+
+/* Doctor Details Styling inside Know More */
+.extra-info h4 {
+  margin-top: 10px;
+  margin-bottom: 6px;
+  font-size: 15px;
+  color: #003366;
+  font-weight: 600;
+}
+
+.extra-info ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 4px;
+}
+
+.extra-info ul li {
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  border-left: 3px solid #4a90e2;
+  background: #eef6ff;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.extra-info ul li b {
+  color: #1a4e8a;
+}
+
+.extra-info ul li::before {
+  content: "👨‍⚕️ ";
+  margin-right: 4px;
+}
+
+
+
+
+
+
+.doctor-btn {
+  display: inline-block;
+  margin: 6px 6px 6px 0;
+  padding: 6px 12px;
+  background: #4a90e2;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.doctor-btn:hover {
+  background: #66ccff;
+  transform: translateY(-2px);
+}

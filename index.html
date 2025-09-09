@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swasthya Saathi - Health Companion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #93c5fd;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-light: #94a3b8;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+        }
+        
+        /* Simplified Header */
+        .simple-header {
+            background: var(--surface);
+            box-shadow: var(--shadow-md);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .app-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .app-icon i {
+            font-size: 20px;
+            color: white;
+        }
+        
+        .app-name {
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .header-btn {
+            padding: 10px 18px;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+            border: none;
+        }
+        
+        .contact-btn {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .contact-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .lang-btn:hover {
+            background: rgba(37, 99, 235, 0.1);
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 32px 20px;
+            width: 100%;
+        }
+        
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 32px;
+            color: white;
+            max-width: 600px;
+        }
+        
+        .welcome-text h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .welcome-text p {
+            font-size: 18px;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+        
+        /* Compact Feature Cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            width: 100%;
+            max-width: 900px;
+        }
+        
+        .feature-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            font-size: 24px;
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+        }
+        
+        .video { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        .symptoms { background: rgba(16, 185, 129, 0.1); color: var(--secondary); }
+        .records { background: rgba(37, 99, 235, 0.1); color: var(--primary); }
+        .medicine { background: rgba(245, 158, 11, 0.1); color: var(--accent); }
+        
+        .feature-content h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        .feature-content p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        
+        .emergency {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 90%;
+            max-width: 500px;
+            background: linear-gradient(to right, var(--danger), #f87171);
+            color: white;
+            text-align: center;
+            padding: 16px;
+            border-radius: var(--radius);
+            margin: 40px auto 20px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .emergency:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary);
+            color: white;
+            padding: 14px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            display: none;
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -20px);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+        
+        /* Footer */
+        .simple-footer {
+            background: rgba(0, 0, 0, 0.15);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            margin-top: auto;
+        }
+        
+        /* Language Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 24px;
+            width: 90%;
+            max-width: 420px;
+            box-shadow: var(--shadow-lg);
+            animation: scaleIn 0.3s ease;
+        }
+        
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .modal-content h3 {
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .language-options {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .language-option {
+            padding: 16px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+        
+        .language-option:hover {
+            background: #f1f5f9;
+        }
+        
+        .language-option.active {
+            background: #f1f5f9;
+            border-color: var(--primary);
+        }
+        
+        .language-option img {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+        
+        .modal-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .modal-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .feature-card {
+                height: 180px;
+                padding: 20px;
+            }
+            
+            .feature-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 22px;
+                margin-bottom: 16px;
+            }
+            
+            .welcome-text h1 {
+                font-size: 28px;
+            }
+            
+            .welcome-text p {
+                font-size: 16px;
+            }
+            
+            .header-btn span {
+                display: none;
+            }
+            
+            .header-btn {
+                padding: 10px 14px;
+            }
+            
+            .simple-header {
+                padding: 14px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .simple-header {
+                padding: 12px 16px;
+            }
+            
+            .app-name {
+                font-size: 20px;
+            }
+            
+            .feature-card {
+                height: 170px;
+            }
+            
+            .feature-content h3 {
+                font-size: 17px;
+            }
+            
+            .feature-content p {
+                font-size: 13px;
+            }
+            
+            .emergency {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Simple Header -->
+    <header class="simple-header">
+        <div class="header-left">
+            <div class="app-icon">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <div class="app-name">Swasthya Saathi</div>
+        </div>
+        
+        <div class="header-right">
+            <button class="header-btn contact-btn">
+                <i class="fas fa-phone-alt"></i>
+                <span>Contact</span>
+            </button>
+            <button class="header-btn lang-btn" id="language-selector">
+                <i class="fas fa-globe"></i>
+                <span>Language</span>
+            </button>
+        </div>
+    </header>
+    
+    <div class="notification" id="notification"></div>
+    
+    <main class="main-content">
+        <div class="welcome-text">
+            <h1 id="app-title">Swasthya Saathi</h1>
+            <p id="app-tagline">Your Pocket-Friendly Health Companion</p>
+        </div>
+        
+        <div class="features-grid">
+            <a href="DoctorConsult.html" style="text-decoration: none;">
+                <div class="feature-card" id="video-option">
+                    <div class="feature-icon video">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3 id="video-title">Video Call Doctor</h3>
+                        <p id="video-desc">Instant video consultation with certified doctors</p>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="App/frontend/index.html" style="text-decoration: none;">
+                <div class="feature-card" id="symptoms-option">
+                    <div class="feature-icon symptoms">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3 id="symptoms-title">Check Symptoms</h3>
+                        <p id="symptoms-desc">AI-powered symptom analysis and advice</p>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="QR.html" style="text-decoration: none;">
+                <div class="feature-card" id="records-option">
+                    <div class="feature-icon records">
+                        <i class="fas fa-file-medical"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3 id="records-title">Health Records</h3>
+                        <p id="records-desc">Access your health records with QR code</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="Avalibilty.html" style="text-decoration: none;">
+                <div class="feature-card" id="medicine-option">
+                    <div class="feature-icon medicine">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3 id="medicine-title">Medicine Check</h3>
+                        <p id="medicine-desc">Find medicine availability at local pharmacies</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <button class="emergency" id="emergency-btn">
+            <i class="fas fa-phone-alt"></i> <span id="emergency-text">EMERGENCY CALL: 108</span>
+        </button>
+    </main>
+    
+    <footer class="simple-footer">
+        <p id="footer-text">Supported by Punjab Health Department</p>
+    </footer>
+    
+    <!-- Language Modal -->
+    <div class="modal-overlay" id="language-modal">
+        <div class="modal-content">
+            <h3>Select Language</h3>
+            <div class="language-options">
+                <div class="language-option active" data-lang="en">
+                    <img src="https://flagcdn.com/w40/gb.png" alt="English">
+                    English
+                </div>
+                <div class="language-option" data-lang="hi">
+                    <img src="https://flagcdn.com/w40/in.png" alt="Hindi">
+                    Hindi
+                </div>
+                <div class="language-option" data-lang="pa">
+                    <img src="https://flagcdn.com/w40/in.png" alt="Punjabi">
+                    Punjabi
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" id="close-modal">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Translation data
+        const translations = {
+            en: {
+                appTitle: "Swasthya Saathi",
+                appTagline: "Your Pocket-Friendly Health Companion",
+                videoTitle: "Video Call Doctor",
+                videoDesc: "Instant video consultation with certified doctors",
+                symptomsTitle: "Check Symptoms",
+                symptomsDesc: "AI-powered symptom analysis and advice",
+                recordsTitle: "Health Records",
+                recordsDesc: "Access your health records with QR code",
+                medicineTitle: "Medicine Check",
+                medicineDesc: "Find medicine availability at local pharmacies",
+                footerText: "Supported by Punjab Health Department",
+                emergencyText: "EMERGENCY CALL: 108",
+                videoAlert: "Connecting you to a doctor...",
+                symptomsAlert: "Opening symptom checker...",
+                recordsAlert: "Opening your health records...",
+                medicineAlert: "Checking medicine availability...",
+                currentLanguage: "English"
+            },
+            hi: {
+                appTitle: "स्वास्थ्य साथी",
+                appTagline: "आपका पॉकेट-फ्रेंडली स्वास्थ्य साथी",
+                videoTitle: "वीडियो कॉल डॉक्टर",
+                videoDesc: "प्रमाणित डॉक्टरों के साथ तत्काल वीडियो परामर्श",
+                symptomsTitle: "लक्षण जांचें",
+                symptomsDesc: "एआई-संचालित लक्षण विश्लेषण और सलाह",
+                recordsTitle: "स्वास्थ्य रिकॉर्ड",
+                recordsDesc: "क्यूआर कोड के साथ अपने स्वास्थ्य रिकॉर्ड तक पहुंचें",
+                medicineTitle: "दवा जांच",
+                medicineDesc: "स्थानीय फार्मेसियों में दवाओं की उपलब्धता जानें",
+                footerText: "पंजाब स्वास्थ्य विभाग द्वारा समर्थित",
+                emergencyText: "आपातकालीन कॉल: 108",
+                videoAlert: "आपको एक डॉक्टर से जोड़ा जा रहा है...",
+                symptomsAlert: "लक्षण जांचकर्ता खोला जा रहा है...",
+                recordsAlert: "आपके स्वास्थ्य रिकॉर्ड खोले जा रहे हैं...",
+                medicineAlert: "दवा उपलब्धता की जांच की जा रही है...",
+                currentLanguage: "हिंदी"
+            },
+            pa: {
+                appTitle: "ਸਿਹਤ ਸਾਥੀ",
+                appTagline: "ਤੁਹਾਡਾ ਪਾਕੇਟ-ਫਰੈਂਡਲੀ ਸਿਹਤ ਸਾਥੀ",
+                videoTitle: "ਵੀਡੀਓ ਕਾਲ ਡਾਕਟਰ",
+                videoDesc: "ਯੋਗਤਾਪ੍ਰਾਪਤ ਡਾਕਟਰਾਂ ਨਾਲ ਤੁਰੰਤ ਵੀਡੀਓ ਸਲਾਹ",
+                symptomsTitle: "ਲੱਛਣ ਜਾਂਚ",
+                symptomsDesc: "ਏਆਈ-ਚਾਲਿਤ ਲੱਛਣ ਵਿਸ਼ਲੇਸ਼ਣ ਅਤੇ ਸਲਾਹ",
+                recordsTitle: "ਸਿਹਤ ਰਿਕਾਰਡ",
+                recordsDesc: "ਕਿਉਆਰ ਕੋਡ ਨਾਲ ਆਪਣੇ ਸਿਹਤ ਰਿਕਾਰਡ ਤੱਕ ਪਹੁੰਚ ਕਰੋ",
+                medicineTitle: "ਦਵਾਈ ਜਾਂਚ",
+                medicineDesc: "ਸਥਾਨਕ ਫਾਰਮੇਸੀਆਂ ਵਿੱਚ ਦਵਾਈਆਂ ਦੀ ਉਪਲਬਧਤਾ ਦੇਖੋ",
+                footerText: "ਪੰਜਾਬ ਸਿਹਤ ਵਿਭਾਗ ਦੁਆਰਾ ਸਮਰਥਿਤ",
+                emergencyText: "ਐਮਰਜੈਂਸੀ ਕਾਲ: 108",
+                videoAlert: "ਤੁਹਾਨੂੰ ਇੱਕ ਡਾਕਟਰ ਨਾਲ ਜੋੜਿਆ ਜਾ ਰਿਹਾ ਹੈ...",
+                symptomsAlert: "ਲੱਛਣ ਚੈਕਰ ਖੋਲ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ...",
+                recordsAlert: "ਤੁਹਾਡੇ ਸਿਹਤ ਰਿਕਾਰਡ ਖੋਲ੍ਹੇ ਜਾ ਰਹੇ ਹਨ...",
+                medicineAlert: "ਦਵਾਈ ਦੀ ਉਪਲਬਧਤਾ ਦੀ ਜਾਂਚ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ...",
+                currentLanguage: "ਪੰਜਾਬੀ"
+            }
+        };
+
+        let currentLanguage = 'en';
+
+        // Function to change language
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Update all text elements
+            document.getElementById('app-title').textContent = translations[lang].appTitle;
+            document.getElementById('app-tagline').textContent = translations[lang].appTagline;
+            document.getElementById('video-title').textContent = translations[lang].videoTitle;
+            document.getElementById('video-desc').textContent = translations[lang].videoDesc;
+            document.getElementById('symptoms-title').textContent = translations[lang].symptomsTitle;
+            document.getElementById('symptoms-desc').textContent = translations[lang].symptomsDesc;
+            document.getElementById('records-title').textContent = translations[lang].recordsTitle;
+            document.getElementById('records-desc').textContent = translations[lang].recordsDesc;
+            document.getElementById('medicine-title').textContent = translations[lang].medicineTitle;
+            document.getElementById('medicine-desc').textContent = translations[lang].medicineDesc;
+            document.getElementById('footer-text').textContent = translations[lang].footerText;
+            document.getElementById('emergency-text').textContent = translations[lang].emergencyText;
+            
+            // Show notification
+            showNotification(`Language changed to ${translations[lang].currentLanguage}`);
+            
+            // Close language modal
+            document.getElementById('language-modal').style.display = 'none';
+        }
+
+        // Function to show notification
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Language selector functionality
+            document.getElementById('language-selector').addEventListener('click', function() {
+                document.getElementById('language-modal').style.display = 'flex';
+            });
+            
+            document.getElementById('close-modal').addEventListener('click', function() {
+                document.getElementById('language-modal').style.display = 'none';
+            });
+            
+            // Handle language selection
+            document.querySelectorAll('.language-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    changeLanguage(this.dataset.lang);
+                    
+                    // Update active state
+                    document.querySelectorAll('.language-option').forEach(opt => {
+                        opt.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            });
+            
+            // Add click handlers for options
+            document.getElementById('video-option').addEventListener('click', function() {
+                showNotification(translations[currentLanguage].videoAlert);
+            });
+            
+            document.getElementById('symptoms-option').addEventListener('click', function() {
+                showNotification(translations[currentLanguage].symptomsAlert);
+            });
+            
+            document.getElementById('records-option').addEventListener('click', function() {
+                showNotification(translations[currentLanguage].recordsAlert);
+            });
+            
+            document.getElementById('medicine-option').addEventListener('click', function() {
+                showNotification(translations[currentLanguage].medicineAlert);
+            });
+            
+            // Emergency button handler
+            document.getElementById('emergency-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                showNotification("Connecting to emergency services...");
+            });
+            
+            // Contact button handler
+            document.querySelector('.contact-btn').addEventListener('click', function() {
+                showNotification("Opening contact information...");
+            });
+            
+            // Close modal when clicking outside
+            document.getElementById('language-modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

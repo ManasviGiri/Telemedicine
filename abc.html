@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediConnect - Doctor Consultation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 900px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(90deg, #3498db, #2c3e50);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-weight: 600;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .doctor-info {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+            background: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .doctor-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #3498db;
+            margin-bottom: 20px;
+        }
+        
+        .doctor-details {
+            text-align: center;
+        }
+        
+        .doctor-details h2 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .doctor-details p {
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+        
+        .contact-options {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .option-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #3498db;
+            transition: transform 0.3s ease;
+        }
+        
+        .option-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .option-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .option-header i {
+            font-size: 24px;
+            color: #3498db;
+            margin-right: 10px;
+        }
+        
+        .option-header h3 {
+            color: #2c3e50;
+        }
+        
+        .option-content {
+            margin-top: 10px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #3498db;
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+            margin-right: 10px;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-video {
+            background: #e74c3c;
+        }
+        
+        .btn-video:hover {
+            background: #c0392b;
+        }
+        
+        .btn-attachment {
+            background: #2ecc71;
+        }
+        
+        .btn-attachment:hover {
+            background: #27ae60;
+        }
+        
+        .qr-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .qr-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 350px;
+            width: 90%;
+        }
+        
+        .qr-content h3 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        #qrcode {
+            margin: 20px auto;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+        
+        .phone-number {
+            display: block;
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 20px 0;
+            text-decoration: none;
+        }
+        
+        .phone-number:hover {
+            color: #3498db;
+        }
+        
+        .call-note {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-top: 10px;
+        }
+        
+        .attachment-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .attachment-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 10px;
+            background: #f1f8ff;
+            border: 1px dashed #3498db;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .attachment-btn:hover {
+            background: #e1f0ff;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .doctor-info, .contact-options {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>MediConnect</h1>
+            <p>Connect with your doctor instantly</p>
+        </div>
+        
+        <div class="content">
+            <div class="doctor-info">
+                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=500&q=80" alt="Doctor" class="doctor-avatar">
+                <div class="doctor-details">
+                    <h2>Dr. Sarah Johnson</h2>
+                    <p>Cardiologist</p>
+                    <p>MBBS, MD - Cardiology</p>
+                    <p>10+ years of experience</p>
+                </div>
+            </div>
+            
+            <div class="contact-options">
+                <div class="option-card">
+                    <div class="option-header">
+                        <i class="fas fa-phone"></i>
+                        <h3>Audio Consultation</h3>
+                    </div>
+                    <div class="option-content">
+                        <p>Talk to the doctor over a secure audio call</p>
+                        <a href="tel:+916307843707" class="btn">Call Now</a>
+                        <button class="btn btn-attachment" onclick="toggleAttachmentOptions()">
+                            <i class="fas fa-paperclip"></i> Add Attachment
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="option-card">
+                    <div class="option-header">
+                        <i class="fas fa-video"></i>
+                        <h3>Video Consultation</h3>
+                    </div>
+                    <div class="option-content">
+                        <p>Have a face-to-face video consultation with the doctor</p>
+                        <a href="tel:+916307843707" class="btn btn-video">Video Call</a>
+                        <button class="btn btn-attachment" onclick="toggleAttachmentOptions()">
+                            <i class="fas fa-paperclip"></i> Add Attachment
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="option-card">
+                    <div class="option-header">
+                        <i class="fas fa-qrcode"></i>
+                        <h3>Share QR Code</h3>
+                    </div>
+                    <div class="option-content">
+                        <p>Share a QR code that calls the doctor directly when scanned</p>
+                        <button class="btn" onclick="showQRCode()">Generate QR Code</button>
+                    </div>
+                </div>
+                
+                <div id="attachmentOptions" style="display: none;">
+                    <div class="option-content">
+                        <h4>Select Attachment Type</h4>
+                        <div class="attachment-options">
+                            <div class="attachment-btn" onclick="attachFile('prescription')">
+                                <i class="fas fa-file-prescription" style="font-size: 24px; margin-bottom: 5px;"></i>
+                                <div>Prescription</div>
+                            </div>
+                            <div class="attachment-btn" onclick="attachFile('reports')">
+                                <i class="fas fa-file-medical" style="font-size: 24px; margin-bottom: 5px;"></i>
+                                <div>Reports</div>
+                            </div>
+                            <div class="attachment-btn" onclick="attachFile('images')">
+                                <i class="fas fa-images" style="font-size: 24px; margin-bottom: 5px;"></i>
+                                <div>Images</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="qrModal" class="qr-modal">
+        <div class="qr-content">
+            <span class="close-btn" onclick="closeQRCode()">&times;</span>
+            <h3>Scan to call your doctor</h3>
+            <div id="qrcode"></div>
+            <a href="tel:+916307843707" class="phone-number">+91 6307843707</a>
+            <p class="call-note">Scan the QR code or tap the number to call Dr. Johnson directly</p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize QR Code
+        let qrcode = new QRCode(document.getElementById("qrcode"), {
+            text: "tel:+916307843707",
+            width: 200,
+            height: 200,
+            colorDark : "#2c3e50",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+        
+        // Show QR Code Modal
+        function showQRCode() {
+            document.getElementById("qrModal").style.display = "flex";
+        }
+        
+        // Close QR Code Modal
+        function closeQRCode() {
+            document.getElementById("qrModal").style.display = "none";
+        }
+        
+        // Toggle Attachment Options
+        function toggleAttachmentOptions() {
+            const options = document.getElementById("attachmentOptions");
+            options.style.display = options.style.display === "none" ? "block" : "none";
+        }
+        
+        // Handle File Attachment
+        function attachFile(type) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            
+            // Set accept attribute based on file type
+            if (type === 'prescription') {
+                input.accept = '.pdf,.doc,.docx,image/*';
+            } else if (type === 'reports') {
+                input.accept = '.pdf,.doc,.docx,.xls,.xlsx,image/*';
+            } else if (type === 'images') {
+                input.accept = 'image/*';
+            }
+            
+            input.onchange = e => {
+                const file = e.target.files[0];
+                if (file) {
+                    alert(`File "${file.name}" attached successfully as ${type}`);
+                    // Here you would typically handle the file upload
+                }
+            };
+            
+            input.click();
+        }
+        
+        // Close modal if clicked outside
+        window.onclick = function(event) {
+            const modal = document.getElementById("qrModal");
+            if (event.target === modal) {
+                closeQRCode();
+            }
+        };
+    </script>
+</body>
+</html>
